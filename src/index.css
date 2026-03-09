@@ -1,0 +1,140 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* ── Base resets ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior-y: contain;
+  background-color: #020617; /* slate-950 */
+  color: #f1f5f9;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ── App layout ──────────────────────────────────────────────────────────── */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: #020617;
+  position: relative;
+}
+
+.chart-main {
+  flex: 1 1 0%;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Select controls ─────────────────────────────────────────────────────── */
+.select-control {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 6px 24px 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s, background-color 0.15s;
+  min-width: 80px;
+}
+
+.select-control:focus {
+  border-color: rgba(99, 102, 241, 0.5);
+  background-color: rgba(30, 41, 59, 0.9);
+}
+
+.select-control:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.select-control option {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+/* ── Live dot animation ───────────────────────────────────────────────────── */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+.live-dot {
+  animation: live-pulse 1.4s ease-in-out infinite;
+}
+
+/* ── Prevent text selection during chart interaction ─────────────────────── */
+.select-none {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── Chart container overrides ───────────────────────────────────────────── */
+.tv-lightweight-charts {
+  border-radius: 0 !important;
+}
+
+/* Force transparent chart background */
+.tv-lightweight-charts table {
+  background: transparent !important;
+}
+
+/* ── Spinner animation ───────────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Scrollbar suppression ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* ── Active state for buttons ────────────────────────────────────────────── */
+button:active {
+  transform: scale(0.94);
+}
+
+/* ── Safe area support for notched phones ────────────────────────────────── */
+footer {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+header {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
